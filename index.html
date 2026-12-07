@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>개발자 김미경입니다.</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        #aboutModal {
+            width: min(90%, 1000px);
+            max-height: 90vh;
+            padding: 0;
+            border: none;
+            border-radius: 16px;
+            background: #181818;
+            color: #333;
+            margin: auto;
+            overflow: hidden;
+        }
+        #aboutModal::backdrop { background: rgba(0,0,0,.75); }
+        #aboutModal[open] { display: flex; flex-direction: column; }
+        .about-popup-header {
+            background: #b5b5b5;
+            color: white;
+            padding: 24px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .about-popup-header h2 { margin: 0; font-size: 28px; }
+        .about-popup-close {
+            border: none; background: transparent; color: white;
+            font-size: 30px; cursor: pointer; line-height: 1;
+        }
+        .about-popup-body { padding: 32px; overflow-y: auto; min-height: 0; }
+        .about-popup-card {
+            background: #fff; color: #333; padding: 20px;
+            border-radius: 16px; margin-bottom: 20px;
+        }
+        .about-popup-card:last-child { margin-bottom: 0; }
+        .about-popup-card h3 { margin: 0 0 12px; color: #222; }
+        .about-popup-card p { margin: 0 0 12px; font-size: 15px; line-height: 1.8; }
+        .about-popup-card p:last-child { margin-bottom: 0; }
+        @media (max-width: 600px) {
+            .about-popup-header, .about-popup-body { padding: 16px; }
+            .about-popup-header h2 { font-size: 22px; }
+        }
+        /* 프로젝트 제목 글씨 색상 */
+#projects.ey-projects h2 {
+    color: #ffffff !important;
+}
+
+/* 프로젝트 필터 버튼 글씨 색상 */
+#projects.ey-projects button {
+    color: #ffffff !important;
+}
+    </style>
+<style>
+/* Projects only — reference-inspired palette and sizing; isolated from existing CSS */
+#projects.ey-projects{background:transparent;padding:clamp(32px,4.5vw,52px) 24px;color:#171f2f;scroll-margin-top:80px}
+#projects .ey-inner{max-width:1100px;margin:auto}
+#projects .ey-heading{font-size:2rem;font-weight:700;margin:0 0 28px;display:flex;align-items:center;gap:16px;color:#171f2f}
+#projects .ey-heading::after{content:'';height:1px;background:rgba(23,31,47,.09);flex:1}
+#projects .ey-filters,#projects .ey-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#projects .ey-filters{margin-bottom:32px}
+#projects button{font:inherit;cursor:pointer}
+#projects .ey-filters button{border:1px solid #c9c9c9;background:transparent;color:#465066;border-radius:6px;padding:7px 14px;font-size:.88rem}
+#projects .ey-filters button[aria-pressed=true],#projects .ey-filters button:hover{border-color:#4a7cf2;color:#4a7cf2;background:rgba(63,141,255,.06)}
+#projects .ey-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+#projects .ey-card{background:#fffefb;border:1px solid rgba(23,31,47,.09);border-radius:16px;overflow:hidden;transition:border-color .25s;display:flex;flex-direction:column;animation:ey-in .35s ease-out}
+#projects .ey-card[hidden]{display:none}
+#projects .ey-card:hover{border-color:rgba(74,124,242,.26)}
+#projects .ey-image{display:flex;align-items:center;justify-content:center;position:relative;width:100%;height:120px;overflow:hidden;background:#f0eadf;border:0;padding:0}
+#projects .ey-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#projects .ey-fallback{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:2.7rem;color:#6b7486}
+#projects .ey-fallback small{font-size:.74rem}
+#projects .ey-content{padding:16px;display:flex;flex-direction:column;flex:1}
+#projects .ey-title{background:none;border:0;padding:0;text-align:left;color:#171f2f;font-size:1.02rem;font-weight:600;line-height:1.25;margin:0 0 8px}
+#projects .ey-title:hover{color:#4a7cf2}
+#projects .ey-desc{font-size:.88rem;line-height:1.55;color:#6b7486;margin:0 0 16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#projects .ey-tags{margin:0 0 16px;justify-content:flex-start}
+#projects .ey-tags span{font:500 .68rem monospace;background:rgba(74,124,242,.08);border:1px solid rgba(74,124,242,.16);color:#4a7cf2;border-radius:4px;padding:3px 8px}
+#projects .ey-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+#projects .ey-links a,#projects .ey-links button{font-size:.8rem;text-decoration:none;background:rgba(23,31,47,.03);color:#465066;border:1px solid rgba(23,31,47,.09);border-radius:6px;padding:6px 10px}
+#projects .ey-links a:hover,#projects .ey-links button:hover{color:#4a7cf2;border-color:#4a7cf2}
+
+@keyframes ey-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:768px){#projects .ey-grid{grid-template-columns:1fr}#projects .ey-content{padding:24px}}
+@media(prefers-reduced-motion:reduce){#projects .ey-card{animation:none}}
+
+#projects .ey-card {position:relative;}
+#projects .ey-card-link[href] {position:absolute;inset:0;z-index:2;border-radius:16px;}
+#projects .ey-card-link[href]:focus-visible {outline:3px solid #4a7cf2;outline-offset:-3px;}
+#projects .ey-image {background:#fffefb;cursor:default;height:120px;}
+#projects .ey-image img {object-fit:contain;padding:8px;box-sizing:border-box;}
+#projects .ey-fallback {font-size:1rem;text-align:center;}
+#projects .ey-tags {justify-content:center;}
+#projects .ey-links a {position:relative;z-index:3;}
+#projects .ey-pending {font-size:.8rem;color:#6b7486;}
+#projects .ey-title {color:#171f2f;}
+#projects .ey-image {
+    position: relative;
+    width: 100%;
+    height: 140px;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+    border: none;
+}
+
+#projects .ey-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+    object-position: center  20%;
+    padding: 0;
+    margin: 0;
+}
+</style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="#home">김미경</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#home" class="nav-link">홈</a></li>
+                <li class="nav-item"><a href="#about" class="nav-link">소개</a></li>
+                <li class="nav-item"><a href="#projects" class="nav-link">프로젝트</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link">연락처</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+  <section id="home" class="hero">
+        <div class="hero-container">
+           <div class="hero-content">
+                <h1 class="hero-title">개발자</h1>
+                <h2 class="hero-name">김미경</h2>
+                <p class="hero-description">
+                    <!-- 짧은 자기소개 -->
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">프로젝트</a>
+                    <a href="https://talk2590.tistory.com/" class="btn btn-secondary">블로그</a>
+                    <a href="#aboutModal" class="btn btn-primary" onclick="openAboutModal(event)">자기소개서</a>
+                    
+
+                </div>
+            </div>
+            <div class="hero-image">
+                 <img src="ProfilePic.png" alt="프로필 사진" class="profile-picture">
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">소개</h2>
+            <div class="about-content about-grid">
+                <div class="about-text">
+                    <p>
+                        동작하는 결과물에 만족하지 않고, '왜 이 로직이 최선인가?'를 끊임없이 고민하며 근거와 이유가 명확한 코드를 작성합니다.
+                     <br>탄탄한 기초와 논리로 구조를 설계해 정해진 시간 안에 프로젝트를 완성하려고 노력합니다. <br> 
+                    </p>
+                </div>
+                <div class="about-highlights">
+                    <div class="highlight-item">
+                        <h4>학력 및 전공</h4>
+                        <p class="major">
+                            
+                        경인여자대학교 컴퓨터소프트웨어학과
+                        </p>
+                        <p class="minor">2021.03~2025.02 (3.0/4.5)
+                        </p>
+                        </div>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Project layout adapted from https://github.com/eye2ffect/eye2ffect.github.io (GPL-3.0); independent scoped implementation. -->
+<section id="projects" class="ey-projects">
+    <div class="ey-inner">
+        <h2 class="ey-heading">Projects</h2>
+        <div class="ey-filters" aria-label="프로젝트 분류">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="featured" aria-pressed="false">Featured</button>
+            <button type="button" data-filter="team" aria-pressed="false">Team</button>
+            <button type="button" data-filter="personal" aria-pressed="false">Personal</button>
+        </div>
+        <div class="ey-grid">
+            <article class="ey-card" data-category="personal">
+                <a class="ey-card-link" href="https://talk2590.tistory.com/category/%EA%B8%B0%EB%B3%B8%EA%B8%B0" target="_blank" rel="noopener noreferrer"></a>
+                <a class="ey-card-link" data-url="" aria-label="C++프로그래밍 사이트 열기"></a>
+                <div class="ey-image">
+                    <span class="ey-fallback">C++프로그래밍</span>
+                    <img src="c++.png" alt="C++프로그래밍">
+                </div>
+                <div class="ey-content">
+                    <h3 class="ey-title">C++프로그래밍</h3>
+                    <!-- 설명칸 -->
+                    <p class="ey-desc">C++ 문법과 프로그래밍 기초 학습.</p>
+                    <div class="ey-tags"><span>C++</span></div>
+                    <div class="ey-links"><span class="ey-pending"></span></div>
+                </div>
+            </article>
+            <article class="ey-card" data-category="personal">
+                <a class="ey-card-link" href="https://talk2590.tistory.com/category/%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0%20%EB%B0%8F%20%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98" target="_blank" rel="noopener noreferrer"></a>
+                <a class="ey-card-link" data-url="" aria-label="자료구조&amp;알고리즘 사이트 열기"></a>
+                <div class="ey-image">
+                    <span class="ey-fallback">자료구조&amp;알고리즘</span>
+                    <img src="c++.png" alt="C++프로그래밍">
+                </div>
+                <div class="ey-content">
+                    <h3 class="ey-title">자료구조&amp;알고리즘</h3>
+                    <!-- 설명칸 -->
+                    <p class="ey-desc">자료구조 및 알고리즘 학습.</p>
+                    <div class="ey-tags"><span>C++</span><span>Study</span></div>
+                    <div class="ey-links"><span class="ey-pending"></span></div>
+                </div>
+            </article>
+            <article class="ey-card" data-category="personal">
+                <a class="ey-card-link" href="https://talk2590.tistory.com/category/%EA%B3%A0%EA%B8%89%20%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98" target="_blank" rel="noopener noreferrer"></a>
+                <a class="ey-card-link" data-url="" aria-label="고급 알고리즘 사이트 열기"></a>
+                <div class="ey-image">
+                    <span class="ey-fallback">고급 알고리즘</span>
+                    <img src="c++.png" alt="C++프로그래밍">
+                </div>
+                <div class="ey-content">
+                    <h3 class="ey-title">고급 알고리즘</h3>
+                    <!-- 설명칸 -->
+                    <p class="ey-desc">고급 알고리즘 학습.</p>
+                    <div class="ey-tags"><span>C++</span></div>
+                    <div class="ey-links"><span class="ey-pending"></span></div>
+                </div>
+            </article>
+            <article class="ey-card" data-category="personal featured">
+    <a class="ey-card-link" href="https://github.com/pporeuk/Zombie-Multiplayer" target="_blank" rel="noopener noreferrer" aria-label="Zombie-Multiplayer 사이트 열기"></a>
+
+    <div class="ey-image">
+        <span class="ey-fallback">Zombie-Multiplayer</span>
+
+        <!-- 사진 삽입 위치 -->
+        <img src="icon.png" alt="Zombie-Multiplayer" loading="lazy" onerror="this.remove()">
+    </div>
+
+    <div class="ey-content">
+        <h3 class="ey-title">Zombie-Multiplayer</h3>
+
+        <!-- 설명칸 -->
+        <p class="ey-desc">좀비 멀티플레이어 프로젝트.</p>
+
+        <div class="ey-tags"><span>Unity</span><span>C++</span></div>
+        <div class="ey-links"><a href="https://github.com/pporeuk/Zombie-Multiplayer" target="_blank" rel="noopener noreferrer">⌘ Code</a></div>
+    </div>
+</article>
+
+<article class="ey-card" data-category="personal">
+    <!-- 프로젝트 링크 -->
+
+    <div class="ey-image">
+        <span class="ey-fallback">Ray Tracing</span>
+
+        <!-- 사진 삽입 위치 -->
+        <img src="Ray-Tracing.png" alt="Ray Tracing" loading="lazy" onerror="this.remove()">
+    </div>
+
+    <div class="ey-content">
+        <h3 class="ey-title">Ray Tracing</h3>
+
+        <!-- 설명칸 -->
+        <p class="ey-desc">Ray Tracing 학습.</p>
+
+        <div class="ey-tags"><span>Ray Tracing</span></div>
+        <div class="ey-links"></div>
+    </div>
+</article>
+
+<article class="ey-card" data-category="personal">
+    <!-- 프로젝트 링크 -->
+
+    <div class="ey-image">
+        <span class="ey-fallback">Android Studio UI</span>
+
+        <!-- 사진 삽입 위치 -->
+        <img src="Android-Studio-UI.png" alt="Android Studio UI" loading="lazy" onerror="this.remove()">
+    </div>
+
+    <div class="ey-content">
+        <h3 class="ey-title">Android Studio UI</h3>
+
+        <!-- 설명칸 -->
+        <p class="ey-desc">Android Studio UI 학습.</p>
+
+        <div class="ey-tags"><span>Java</span></div>
+        <div class="ey-links"></div>
+    </div>
+</article>
+
+<article class="ey-card" data-category="personal">
+    <!-- 프로젝트 링크 -->
+
+    <div class="ey-image">
+        <span class="ey-fallback">Android Studio UI</span>
+
+        <!-- 사진 삽입 위치 -->
+        <img src="Android-Studio-UI-2.png" alt="Android Studio UI" loading="lazy" onerror="this.remove()">
+    </div>
+
+    <div class="ey-content">
+        <h3 class="ey-title">Android Studio UI</h3>
+
+        <!-- 설명칸 -->
+        <p class="ey-desc">Android Studio UI 학습.</p>
+
+        <div class="ey-tags"><span>Java</span></div>
+        <div class="ey-links"></div>
+    </div>
+</article>
+        </div>
+    </div>
+</section>
+
+    
+
+   
+    
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">연락처</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>문의</h3>
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <i class="icon-email">📧</i>
+                            <div>
+                                <h4>이메일</h4>
+                                <p>gimua07@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <i class="icon-github">🔗</i>
+                            <div>
+                                <h4>GitHub</h4>
+                                <p>https://github.com/pporeuk</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form action="https://formspree.io/f/xzzkdryn" method="POST">
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="이름" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="이메일" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" placeholder="메시지" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">메시지 보내기</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+<div id="projectModal" class="modal">
+    <div class="modal-content">
+        <span class="close-button" onclick="closeModal()">&times;</span>
+        <div id="modal-details-content">
+            </div>
+    </div>
+</div>
+<dialog id="aboutModal" aria-labelledby="aboutPopupTitle">
+    <div class="about-popup-header">
+        <h2 id="aboutPopupTitle">자기소개서</h2>
+        <button type="button" class="about-popup-close" onclick="closeAboutModal()" aria-label="닫기">&times;</button>
+    </div>
+    <div class="about-popup-body">
+        <div class="about-popup-card">
+            <h3>About Me</h3>
+            <p><strong>단순한 기능 구현을 넘어, 복잡한 문제도 논리적으로 해결합니다.</strong></p>
+            <p>저는 이전의 공부들은 미래를 준비하기 위한 막연한 ‘의무’였습니다. 하지만 개발은 제게 처음으로 ‘몰입의 즐거움’을 알려준 공부입니다.
+                해야하는 일을 넘어서 하고 싶은 일을 손에 잡았을 때 개발은 제게 단순한 학습을 넘어 '탐구하는 즐거움'이라는 새로운 목적을 만들어 주었습니다.</p>
+            <p>탐구심을 바탕으로 단순히 기능이 동작하는 것에 만족하지 않고, "왜 이 코드가 이렇게 작동해야 하는가?"라는 질문을 던지며 최적의 코드를 작성하기 위해 끊임없이 고민했습니다.<br>
+            그 과정에서 복잡한 로직 앞에서도 당황하지 않고, 시스템의 근본 원리부터 살펴보며 논리적으로 문제를 해결하는 역량을 길렀습니다.</p>
+            <p>최고의 작품은 스스로의 호기심에서 시작된다는 것을 깨달았습니다. 알고 싶어서 하는 공부의 즐거움을 알게 된 이후, 저는 매일 어제보다 더 완벽한 개발자가 될 것이라고 믿습니다.</p>
+        </div>
+        <div class="about-popup-card">
+            <h3>Communication</h3>
+            <p><strong>소통은 개인의 한계를 팀의 피드백으로 극복하고 상대방이 정보를 찾는 데 들이는 시간을 줄여주는 배려라고 생각합니다.</strong></p>
+            <p>학기 중 팀 프로젝트에서 문서 담당과 개발 담당 둘 중 문서 담당을 맡아 서로 각자 알아서 하자는 암묵적인 환경이었습니다. 당시 팀원들은 각자의 역할에만 집중하여 작업의 진행 상황과 
+                발생한 이슈를 공유하지 않다 보니 이후 스케줄에 지장이 생기고 도움이 필요한 시점을 파악하지 못하여 해결이 더뎌지는 문제가 발생했습니다.</p>
+            <p>이 문제를 해결하기 위해 당일 프로젝트를 얼마나 진행했는지 진행 상태, 발생한 이슈를 볼 수 있는 주석을 달아 전달했습니다. 
+               이후 비슷한 오류가 발생한다면 주석에 정리한 해결 방법을 통해 정보를 찾는 시간을 줄여 해결 시간을 비약적으로 단축하는 경험을 하게 되었습니다.</p>
+            <p>
+                이러한 경험을 통해 개개인의 뛰어난 능력만이 중요한 게 아닌, 팀원 간의 소통이 프로젝트의 완성도를 결정짓는 핵심 요소임을 깨달았습니다.</p>    
+        </div>
+        <div class="about-popup-card">
+            <h3>Problem-Solving Ability</h3>
+            <p><strong>물러서지 않는 근성과 철저한 사전 준비로 스스로의 한계를 극복하고 완성도 높은 결과를 만들어냅니다.</strong></p>
+            <p>휴학 학기 동안 태권도 도장 사범으로 근무하며 하며 정말 다양한 문제에 직면했습니다. 아이들을 대상으로 일을 해본 것도 처음이고,  매일 수업을 직접 구상해 진행하는 것도 처음이며,
+                본래 내성적인 성향이었기에 수십 명의 아이들과 학부모 앞에 서는 일은 제게 가장 큰 심리적 장벽이었습니다.  </p>
+                <p>하지만 모든 것이 처음이었을 때 제일 먼저 느낀 것은 두려움이 아닌 내가 이것을 해내야겠다는 도전의식이었습니다. 아이들과 친해지기 위해 150명 가까이 되는 이름과 오는 수업 시간, 나이를 2주일 안으로 모두 외우고 아이들이 어떻게 재밌게 수업을 듣고 갈 수 있을지 주로 오는 나이 대 별로 수업 타임을 모두 다르게 작성하여 1시 타임부터 6시 타임까지 모두 직접 구상했습니다.
+                    그 결과 아이들은 학교에서 다녀온 뒤 학교에서 만들었다는 종이접기와, 좋아하는 아이돌 포토카드, 편지 등 여러가지 선물을 받았습니다.</p>
+                    <p>그러나 가장 큰 문제였던 내성적인 성향은 극복하기 쉽지 않았습니다. 많은 사람 앞에서 큰 목소리를 내야 했고, 앞장서서 큰 몸짓을 해야 했기에 매 순간이 제 자신과의 사투였습니다. 하지만 극복해야 한다는 생각 하나로 수습 기간 동안 첫 수업 1시간 전에 출근해 도장에서 혼자 큰 목소리로 소리를 내고 관장님의 수업 내용을
+                        확인해 똑같이 동작을 따라 하여 시뮬레이션을 돌리니 수습 기간이 끝난 후 혼자서 수업을 이끌어 나갈 정도로 극복했습니다.</p>
+                        <p>
+                          이와 같은 경험을 하며 깨달은 건 직면한 문제는 두려움이 아닌 반드시 정복 해야 할 대상입니다. 해결할 때 까지 물러서지 않는 근성을 바탕으로 완성도 높은 결과물을 만들어낼 준비가 되어있습니다.  
+                        </p>
+        </div>
+        <div class="about-popup-card">
+            <h3>Resource Management Ability</h3>
+            <p><strong>팀이 아닌 자신과의 약속도 철저히 관리하여 목표를 달성합니다.</strong></p>
+            <p>좀비 서바이벌 게임도 제한된 시간 내에 최대의 결과물을 내기 위해 우선순위를 설계했습니다. 단순히 많은 시간을 투자하는 것이 아니라 프로젝트를 단계별로 설정하고 현재 진행률을 상시 확인하며 일정 지연을 사전에 방지합니다. 
+                매일 쏟아지는 새로운 기술 지식과 코드들을 분류하고 정리하여 검색에 소요되는 불필요한 시간을 줄였습니다. </p>
+                <p>히 학업과 프로젝트를 병행하며 방대한 양의 서로 다른 정보들을 동시에 처리해야 했습니다. 초반에는 정해둔 일정을 해내기 위해 밤을 새우는 경우도 종종 있었지만 이는 다음 날에 영향을 미치기도 했습니다. 이러한 문제를 해결하기 위해 시간을 정해두고, 
+                    시간내에 해결하지 못한 부분은 주석을 달아두고 연쇄적으로 밀림 현상이 생길 것 같아 다음날이 아닌 주말에 이어서 해결했습니다.</p>
+                    <p>이러한 자원 관리 역량을 바탕으로 주어진 마감 기한을 지키는 것은 물론 안정적인 결과물을 만드는 개발자가 되겠습니다.</p>
+        </div>
+    </div>
+</dialog>
+
+<script>
+    const aboutPopup = document.getElementById('aboutModal');
+    let aboutPreviousOverflow = '';
+
+    function openAboutModal(event) {
+        if (event) event.preventDefault();
+        if (aboutPopup.open) return;
+        aboutPreviousOverflow = document.body.style.overflow;
+        aboutPopup.showModal();
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeAboutModal() {
+        aboutPopup.close();
+    }
+
+    // ESC 또는 닫기 버튼으로 닫힐 때 스크롤 복원
+    aboutPopup.addEventListener('close', function () {
+        document.body.style.overflow = aboutPreviousOverflow;
+    });
+
+    // 팝업 바깥을 클릭하면 닫기
+    aboutPopup.addEventListener('click', function (event) {
+        if (event.target !== aboutPopup) return;
+        const rect = aboutPopup.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right ||
+            event.clientY < rect.top || event.clientY > rect.bottom) {
+            closeAboutModal();
+        }
+    });
+</script>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-text">
+                </div>
+                <div class="footer-links">
+                    <a href="#home">홈</a>
+                    <a href="#projects">프로젝트</a>
+                    <a href="#contact">연락처</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+<script>
+(function(){const root=document.getElementById('projects');const buttons=root.querySelectorAll('[data-filter]');const cards=root.querySelectorAll('[data-category]');buttons.forEach(button=>button.addEventListener('click',()=>{const filter=button.dataset.filter;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));cards.forEach(card=>{card.hidden=filter!=='all'&&!card.dataset.category.split(' ').includes(filter);});}));})();
+</script>
+</body>
+</html>
